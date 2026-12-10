@@ -1,3 +1,4 @@
+
 # Nutanix AHV Kubernetes Cluster Automation
 
 These scripts create a Kubernetes cluster on Nutanix AHV and talk to Prism Central with the v4 REST API (`curl` and `jq` only). The default cluster is one control plane and two workers. You can add more workers later, or build a 3- or 5-node control plane before the first create.
@@ -43,11 +44,37 @@ Replace the steps in this section with the procedure for your Prism Central: cre
 
 **Steps**
 
-1. _(Add the Prism Central steps here.)_
-2. 
-3. 
+Create a Service account in Prism Central for API authentication
 
-When those steps are done, copy the results into `config.env`:
+Access Prism Central UI → https://<PC-IP>:9440 
+
+Login using local admin credentials
+
+Go to Admin Center → IAM → Identities → Service Accounts → Add Service Account
+
+![alt text](image.png)
+
+Give it a name → “Save and Create Keys” → Add Key
+
+Select Key Type as ‘API Key’ → Key Name → Select ‘Key never expires’
+
+Click ‘Generate Key’
+
+![alt text](image-1.png)
+
+Copy the API Key and Download Key Details for future reference → Done
+
+Important: You cannot retrieve the key details after closing the dialog box. Ensure that you copy or download the key details before exiting.
+
+Authorization Policies tab → Create Authorization Policy
+
+Change the name of the Authorisation Policy
+Assign ‘Super Admin’ Role under Select Role → Next
+In ‘Define Scope’ → Full Access → Check box Future Access → Next
+In ‘Identities’ → Select 'Service Account’ → type the name/select the identity created in the above step → Save
+
+
+When the above steps are done, copy the results into `config.env`:
 
 | Variable | Value |
 |----------|--------|
